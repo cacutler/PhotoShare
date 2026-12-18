@@ -1,12 +1,16 @@
 import 'dotenv/config';
-import mysql from '@prisma/orm-mysql/runtime';
-import { contractFromJson } from '@prisma/orm-mysql/static';
-import type { Contract } from './contract.d.js';
-import contractJson from './contract.json' with { type: 'json' };
+import { PrismaMariaDb } from '@prisma/adapter-mariadb';
+import { PrismaClient } from '../generated/prisma/client.js';
 
-export const contract = contractFromJson<Contract>(contractJson);
+const databaseUrl = new URL(process.env['DATABASE_URL']!);
 
-export const db = mysql({
-  contract,
-  url: process.env['DATABASE_URL']!,
+const adapter = new PrismaMariaDb({
+  host: databaseUrl.hostname,
+  port: databaseUrl.port ? Number(databaseUrl.port) : 3306,
+  user: decodeURIComponent(databaseUrl.username),
+  password: decodeURIComponent(databaseUrl.password),
+  database: decodeURIComponent(databaseUrl.pathname.slice(1)),
 });
+
+export const prisma = new PrismaClient({ adapter });
+export { prisma as db };

@@ -7,6 +7,13 @@
   "license": "UNLICENSED",
   "type": "module",
   "scripts": {
+    "prisma:generate": "prisma generate",
+    "postinstall": "prisma generate",
+    "prebuild": "npm run prisma:generate",
+    "prestart": "npm run prisma:generate",
+    "prestart:dev": "npm run prisma:generate",
+    "prestart:debug": "npm run prisma:generate",
+    "prestart:prod": "npm run prisma:generate",
     "build": "nest build",
     "deploy": "nest deploy",
     "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
@@ -19,8 +26,7 @@
     "test:watch": "vitest",
     "test:cov": "vitest run --coverage",
     "test:debug": "vitest --inspect-brk --no-file-parallelism",
-    "test:e2e": "vitest run --config ./vitest.config.e2e.ts",
-    "contract:emit": "prisma contract emit"
+    "test:e2e": "vitest run --config ./vitest.config.e2e.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.0.1",
@@ -28,15 +34,10 @@
     "@nestjs/platform-express": "^12.0.1",
     "@prisma/adapter-mariadb": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@prisma/orm-family-sql": "^8.0.0-rc.28",
-    "@prisma/orm-framework": "^8.0.0-rc.28",
-    "@prisma/orm-mysql": "^8.0.0-rc.28",
-    "@prisma/orm-target-mysql": "^8.0.0-rc.28",
     "dotenv": "^18.0.10",
     "mariadb": "^3.5.6",
     "reflect-metadata": "^0.2.2",
-    "rxjs": "^7.8.1",
-    "temporal-polyfill": "^1.0.9"
+    "rxjs": "^7.8.1"
   },
   "devDependencies": {
     "@nestjs/cli": "^12.0.0",
