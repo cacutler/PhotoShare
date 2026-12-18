@@ -2,23 +2,18 @@ import { Controller, Get, Post, Body, Patch, Param, Delete, UseInterceptors, Upl
 import { PhotosService } from './photos.service.js';
 import { CreatePhotoDto } from './dto/create-photo.dto.js';
 import { UpdatePhotoDto } from './dto/update-photo.dto.js';
-import {diskStorage} from 'multer';
-import { extname } from 'path';
+import { memoryStorage } from 'multer';
 import { FileInterceptor } from '@nestjs/platform-express';
 @Controller('photos')
 export class PhotosController {
   constructor(private readonly photosService: PhotosService) {}
   @Post('upload')
-  @UseInterceptors(FileInterceptor('file', {storage: diskStorage({destination: './uploads', filename: (req, file, callback) => {
-    const uniqueSuffix = Date.now() + '-' + Math.round(Math.random() * 1e9);
-    callback(null, `${uniqueSuffix}${extname(file.originalname)}`);
-  }})}))
-  uploadPhoto(@UploadedFile(new ParseFilePipe({validators: [new MaxFileSizeValidator({maxSize: 5 * 1024 * 1024}), new FileTypeValidator({fileType: '.(png|jpeg|jpg|webp)'})]})) file: Express.Multer.File, @Body('userId') userId: string) {
-    return this.photosService.create({url: `/uploads/${file.filename}`, userId: +userId});
+  @UseInterceptors(FileInterceptor('file', { storage: memoryStorage() })) uploadPhoto(@UploadedFile(new ParseFilePipe({validators: [new MaxFileSizeValidator({ maxSize: 5 * 1024 * 1024 }), new FileTypeValidator({fileType: '.(png|jpeg|jpg|webp)'})]})) file: Express.Multer.File, @Body('userId') userId: string) {
+    return this.photosService.create({userId: +userId, data: file.buffer, mimeType: file.mimetype, originalName: file.originalname});
   }
   @Post()
   create(@Body() createPhotoDto: CreatePhotoDto) {
-    return this.photosService.create(createPhotoDto);
+    return this.photosService.create({userId: createPhotoDto.userId, data: Buffer.from(createPhotoDto.data, 'base64'), mimeType: createPhotoDto.mimeType, originalName: createPhotoDto.originalName});
   }
   @Get()
   findAll() {

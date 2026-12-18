@@ -42,21 +42,27 @@ export type PhotoMinAggregateOutputType = {
   id: number | null
   userId: number | null
   albumId: number | null
-  file: string | null
+  data: runtime.Bytes | null
+  mimeType: string | null
+  originalName: string | null
 }
 
 export type PhotoMaxAggregateOutputType = {
   id: number | null
   userId: number | null
   albumId: number | null
-  file: string | null
+  data: runtime.Bytes | null
+  mimeType: string | null
+  originalName: string | null
 }
 
 export type PhotoCountAggregateOutputType = {
   id: number
   userId: number
   albumId: number
-  file: number
+  data: number
+  mimeType: number
+  originalName: number
   _all: number
 }
 
@@ -77,21 +83,27 @@ export type PhotoMinAggregateInputType = {
   id?: true
   userId?: true
   albumId?: true
-  file?: true
+  data?: true
+  mimeType?: true
+  originalName?: true
 }
 
 export type PhotoMaxAggregateInputType = {
   id?: true
   userId?: true
   albumId?: true
-  file?: true
+  data?: true
+  mimeType?: true
+  originalName?: true
 }
 
 export type PhotoCountAggregateInputType = {
   id?: true
   userId?: true
   albumId?: true
-  file?: true
+  data?: true
+  mimeType?: true
+  originalName?: true
   _all?: true
 }
 
@@ -185,7 +197,9 @@ export type PhotoGroupByOutputType = {
   id: number
   userId: number
   albumId: number | null
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName: string | null
   _count: PhotoCountAggregateOutputType | null
   _avg: PhotoAvgAggregateOutputType | null
   _sum: PhotoSumAggregateOutputType | null
@@ -215,7 +229,9 @@ export type PhotoWhereInput = {
   id?: Prisma.IntFilter<"Photo"> | number
   userId?: Prisma.IntFilter<"Photo"> | number
   albumId?: Prisma.IntNullableFilter<"Photo"> | number | null
-  file?: Prisma.StringFilter<"Photo"> | string
+  data?: Prisma.BytesFilter<"Photo"> | runtime.Bytes
+  mimeType?: Prisma.StringFilter<"Photo"> | string
+  originalName?: Prisma.StringNullableFilter<"Photo"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   album?: Prisma.XOR<Prisma.AlbumNullableScalarRelationFilter, Prisma.AlbumWhereInput> | null
 }
@@ -224,7 +240,9 @@ export type PhotoOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   albumId?: Prisma.SortOrderInput | Prisma.SortOrder
-  file?: Prisma.SortOrder
+  data?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  originalName?: Prisma.SortOrderInput | Prisma.SortOrder
   user?: Prisma.UserOrderByWithRelationInput
   album?: Prisma.AlbumOrderByWithRelationInput
   _relevance?: Prisma.PhotoOrderByRelevanceInput
@@ -237,7 +255,9 @@ export type PhotoWhereUniqueInput = Prisma.AtLeast<{
   NOT?: Prisma.PhotoWhereInput | Prisma.PhotoWhereInput[]
   userId?: Prisma.IntFilter<"Photo"> | number
   albumId?: Prisma.IntNullableFilter<"Photo"> | number | null
-  file?: Prisma.StringFilter<"Photo"> | string
+  data?: Prisma.BytesFilter<"Photo"> | runtime.Bytes
+  mimeType?: Prisma.StringFilter<"Photo"> | string
+  originalName?: Prisma.StringNullableFilter<"Photo"> | string | null
   user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
   album?: Prisma.XOR<Prisma.AlbumNullableScalarRelationFilter, Prisma.AlbumWhereInput> | null
 }, "id">
@@ -246,7 +266,9 @@ export type PhotoOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   albumId?: Prisma.SortOrderInput | Prisma.SortOrder
-  file?: Prisma.SortOrder
+  data?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  originalName?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.PhotoCountOrderByAggregateInput
   _avg?: Prisma.PhotoAvgOrderByAggregateInput
   _max?: Prisma.PhotoMaxOrderByAggregateInput
@@ -261,11 +283,15 @@ export type PhotoScalarWhereWithAggregatesInput = {
   id?: Prisma.IntWithAggregatesFilter<"Photo"> | number
   userId?: Prisma.IntWithAggregatesFilter<"Photo"> | number
   albumId?: Prisma.IntNullableWithAggregatesFilter<"Photo"> | number | null
-  file?: Prisma.StringWithAggregatesFilter<"Photo"> | string
+  data?: Prisma.BytesWithAggregatesFilter<"Photo"> | runtime.Bytes
+  mimeType?: Prisma.StringWithAggregatesFilter<"Photo"> | string
+  originalName?: Prisma.StringNullableWithAggregatesFilter<"Photo"> | string | null
 }
 
 export type PhotoCreateInput = {
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
   user: Prisma.UserCreateNestedOneWithoutPhotosInput
   album?: Prisma.AlbumCreateNestedOneWithoutPhotosInput
 }
@@ -274,11 +300,15 @@ export type PhotoUncheckedCreateInput = {
   id?: number
   userId: number
   albumId?: number | null
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoUpdateInput = {
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutPhotosNestedInput
   album?: Prisma.AlbumUpdateOneWithoutPhotosNestedInput
 }
@@ -287,25 +317,33 @@ export type PhotoUncheckedUpdateInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   albumId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoCreateManyInput = {
   id?: number
   userId: number
   albumId?: number | null
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoUpdateManyMutationInput = {
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoUncheckedUpdateManyInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
   albumId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoListRelationFilter = {
@@ -328,7 +366,9 @@ export type PhotoCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   albumId?: Prisma.SortOrder
-  file?: Prisma.SortOrder
+  data?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  originalName?: Prisma.SortOrder
 }
 
 export type PhotoAvgOrderByAggregateInput = {
@@ -341,14 +381,18 @@ export type PhotoMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   albumId?: Prisma.SortOrder
-  file?: Prisma.SortOrder
+  data?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  originalName?: Prisma.SortOrder
 }
 
 export type PhotoMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   userId?: Prisma.SortOrder
   albumId?: Prisma.SortOrder
-  file?: Prisma.SortOrder
+  data?: Prisma.SortOrder
+  mimeType?: Prisma.SortOrder
+  originalName?: Prisma.SortOrder
 }
 
 export type PhotoSumOrderByAggregateInput = {
@@ -441,6 +485,14 @@ export type PhotoUncheckedUpdateManyWithoutAlbumNestedInput = {
   deleteMany?: Prisma.PhotoScalarWhereInput | Prisma.PhotoScalarWhereInput[]
 }
 
+export type BytesFieldUpdateOperationsInput = {
+  set?: runtime.Bytes
+}
+
+export type NullableStringFieldUpdateOperationsInput = {
+  set?: string | null
+}
+
 export type NullableIntFieldUpdateOperationsInput = {
   set?: number | null
   increment?: number
@@ -450,14 +502,18 @@ export type NullableIntFieldUpdateOperationsInput = {
 }
 
 export type PhotoCreateWithoutUserInput = {
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
   album?: Prisma.AlbumCreateNestedOneWithoutPhotosInput
 }
 
 export type PhotoUncheckedCreateWithoutUserInput = {
   id?: number
   albumId?: number | null
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoCreateOrConnectWithoutUserInput = {
@@ -493,18 +549,24 @@ export type PhotoScalarWhereInput = {
   id?: Prisma.IntFilter<"Photo"> | number
   userId?: Prisma.IntFilter<"Photo"> | number
   albumId?: Prisma.IntNullableFilter<"Photo"> | number | null
-  file?: Prisma.StringFilter<"Photo"> | string
+  data?: Prisma.BytesFilter<"Photo"> | runtime.Bytes
+  mimeType?: Prisma.StringFilter<"Photo"> | string
+  originalName?: Prisma.StringNullableFilter<"Photo"> | string | null
 }
 
 export type PhotoCreateWithoutAlbumInput = {
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
   user: Prisma.UserCreateNestedOneWithoutPhotosInput
 }
 
 export type PhotoUncheckedCreateWithoutAlbumInput = {
   id?: number
   userId: number
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoCreateOrConnectWithoutAlbumInput = {
@@ -536,47 +598,63 @@ export type PhotoUpdateManyWithWhereWithoutAlbumInput = {
 export type PhotoCreateManyUserInput = {
   id?: number
   albumId?: number | null
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoUpdateWithoutUserInput = {
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   album?: Prisma.AlbumUpdateOneWithoutPhotosNestedInput
 }
 
 export type PhotoUncheckedUpdateWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   albumId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoUncheckedUpdateManyWithoutUserInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   albumId?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoCreateManyAlbumInput = {
   id?: number
   userId: number
-  file: string
+  data: runtime.Bytes
+  mimeType: string
+  originalName?: string | null
 }
 
 export type PhotoUpdateWithoutAlbumInput = {
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   user?: Prisma.UserUpdateOneRequiredWithoutPhotosNestedInput
 }
 
 export type PhotoUncheckedUpdateWithoutAlbumInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 export type PhotoUncheckedUpdateManyWithoutAlbumInput = {
   id?: Prisma.IntFieldUpdateOperationsInput | number
   userId?: Prisma.IntFieldUpdateOperationsInput | number
-  file?: Prisma.StringFieldUpdateOperationsInput | string
+  data?: Prisma.BytesFieldUpdateOperationsInput | runtime.Bytes
+  mimeType?: Prisma.StringFieldUpdateOperationsInput | string
+  originalName?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
 
@@ -585,7 +663,9 @@ export type PhotoSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   id?: boolean
   userId?: boolean
   albumId?: boolean
-  file?: boolean
+  data?: boolean
+  mimeType?: boolean
+  originalName?: boolean
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   album?: boolean | Prisma.Photo$albumArgs<ExtArgs>
 }, ExtArgs["result"]["photo"]>
@@ -596,10 +676,12 @@ export type PhotoSelectScalar = {
   id?: boolean
   userId?: boolean
   albumId?: boolean
-  file?: boolean
+  data?: boolean
+  mimeType?: boolean
+  originalName?: boolean
 }
 
-export type PhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "albumId" | "file", ExtArgs["result"]["photo"]>
+export type PhotoOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "albumId" | "data" | "mimeType" | "originalName", ExtArgs["result"]["photo"]>
 export type PhotoInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
   album?: boolean | Prisma.Photo$albumArgs<ExtArgs>
@@ -615,7 +697,9 @@ export type $PhotoPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs 
     id: number
     userId: number
     albumId: number | null
-    file: string
+    data: runtime.Bytes
+    mimeType: string
+    originalName: string | null
   }, ExtArgs["result"]["photo"]>
   composites: {}
 }
@@ -990,7 +1074,9 @@ export interface PhotoFieldRefs {
   readonly id: Prisma.FieldRef<"Photo", 'Int'>
   readonly userId: Prisma.FieldRef<"Photo", 'Int'>
   readonly albumId: Prisma.FieldRef<"Photo", 'Int'>
-  readonly file: Prisma.FieldRef<"Photo", 'String'>
+  readonly data: Prisma.FieldRef<"Photo", 'Bytes'>
+  readonly mimeType: Prisma.FieldRef<"Photo", 'String'>
+  readonly originalName: Prisma.FieldRef<"Photo", 'String'>
 }
     
 

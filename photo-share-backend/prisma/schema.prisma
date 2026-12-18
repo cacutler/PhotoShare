@@ -30,7 +30,9 @@ model Photo {
   id      Int    @id @default(autoincrement())
   userId  Int
   albumId Int?
-  file    String
+  data Bytes @db.LongBlob
+  mimeType String
+  originalName String?
   user    User   @relation(fields: [userId], references: [id])
   album   Album? @relation(fields: [albumId], references: [id])
 }

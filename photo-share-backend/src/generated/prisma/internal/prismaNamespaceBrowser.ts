@@ -96,7 +96,9 @@ export const PhotoScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
   albumId: 'albumId',
-  file: 'file'
+  data: 'data',
+  mimeType: 'mimeType',
+  originalName: 'originalName'
 } as const
 
 export type PhotoScalarFieldEnum = (typeof PhotoScalarFieldEnum)[keyof typeof PhotoScalarFieldEnum]
@@ -130,7 +132,8 @@ export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
 
 
 export const PhotoOrderByRelevanceFieldEnum = {
-  file: 'file'
+  mimeType: 'mimeType',
+  originalName: 'originalName'
 } as const
 
 export type PhotoOrderByRelevanceFieldEnum = (typeof PhotoOrderByRelevanceFieldEnum)[keyof typeof PhotoOrderByRelevanceFieldEnum]
