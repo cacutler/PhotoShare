@@ -20,7 +20,7 @@ const config: runtime.GetPrismaClientConfig = {
   "clientVersion": "7.10.1",
   "engineVersion": "d1b3f377ca835d73fd50954a5e22128b9ebdd6b8",
   "activeProvider": "mysql",
-  "inlineSchema": "generator client {\n  provider = \"prisma-client\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n}\n\nmodel User {\n  id        Int     @id @default(autoincrement())\n  firstName String\n  lastName  String\n  email     String  @unique\n  username  String  @unique\n  password  String\n  photos    Photo[]\n  albums    Album[]\n}\n\nmodel Album {\n  id     Int     @id @default(autoincrement())\n  userId Int\n  user   User    @relation(fields: [userId], references: [id])\n  photos Photo[]\n}\n\nmodel Photo {\n  id      Int    @id @default(autoincrement())\n  userId  Int\n  albumId Int?\n  file    String\n  user    User   @relation(fields: [userId], references: [id])\n  album   Album? @relation(fields: [albumId], references: [id])\n}\n",
+  "inlineSchema": "generator client {\n  provider     = \"prisma-client\"\n  output       = \"../src/generated/prisma\"\n  moduleFormat = \"cjs\"\n}\n\ndatasource db {\n  provider = \"mysql\"\n}\n\nmodel User {\n  id        Int     @id @default(autoincrement())\n  firstName String\n  lastName  String\n  email     String  @unique\n  username  String  @unique\n  password  String\n  photos    Photo[]\n  albums    Album[]\n}\n\nmodel Album {\n  id     Int     @id @default(autoincrement())\n  userId Int\n  user   User    @relation(fields: [userId], references: [id])\n  photos Photo[]\n}\n\nmodel Photo {\n  id      Int    @id @default(autoincrement())\n  userId  Int\n  albumId Int?\n  file    String\n  user    User   @relation(fields: [userId], references: [id])\n  album   Album? @relation(fields: [albumId], references: [id])\n}\n",
   "runtimeDataModel": {
     "models": {},
     "enums": {},
@@ -45,10 +45,10 @@ async function decodeBase64AsWasm(wasmBase64: string): Promise<WebAssembly.Modul
 }
 
 config.compilerWasm = {
-  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_fast_bg.mysql.mjs"),
+  getRuntime: async () => await import("@prisma/client/runtime/query_compiler_fast_bg.mysql.js"),
 
   getQueryCompilerWasmModule: async () => {
-    const { wasm } = await import("@prisma/client/runtime/query_compiler_fast_bg.mysql.wasm-base64.mjs")
+    const { wasm } = await import("@prisma/client/runtime/query_compiler_fast_bg.mysql.wasm-base64.js")
     return await decodeBase64AsWasm(wasm)
   },
 
